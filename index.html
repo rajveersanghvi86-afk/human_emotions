@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How Do Humans Experience Emotion? An Explorable</title>
+  <meta name="description" content="An interactive explanation of where feelings come from: your body, your brain's alarms, the situation you're in, and the words you know." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23ef6f5e'/><circle cx='36' cy='42' r='6' fill='%23221d3a'/><circle cx='64' cy='42' r='6' fill='%23221d3a'/><path d='M30 62 Q50 80 70 62' stroke='%23221d3a' stroke-width='6' fill='none' stroke-linecap='round'/></svg>" />
+</head>
+<body>
+
+  <!-- ============ INTRO: the mood map ============ -->
+  <header class="hero">
+    <p class="kicker">An explorable explanation</p>
+    <h1>How do humans <em>feel</em>?</h1>
+    <p class="lede">
+      Fear, joy, anger, love. They feel like things that just <em>happen</em> to us.
+      But each feeling is built from a few ingredients: your body, your brain's alarm
+      system, the situation you're in, and even the words you know.
+      Let's take a feeling apart and see what's inside.
+    </p>
+
+    <div class="widget hero-widget">
+      <p class="widget-title">First, how are you feeling <em>right now</em>? Drag the dot.</p>
+      <div class="moodmap-wrap">
+        <canvas id="heroMap" width="560" height="560" aria-label="A map of feelings. Left is unpleasant, right is pleasant, top is energized, bottom is calm."></canvas>
+        <div class="hero-face">
+          <!-- this little face is drawn with code and changes with the dot -->
+          <svg id="heroFace" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" class="face-skin"/>
+            <ellipse id="hfEyeL" cx="42" cy="50" rx="6" ry="7" class="face-ink"/>
+            <ellipse id="hfEyeR" cx="78" cy="50" rx="6" ry="7" class="face-ink"/>
+            <path id="hfMouth" d="M38 80 Q60 80 82 80" class="face-line"/>
+          </svg>
+          <p id="heroReadout" class="readout">Drag the dot onto the map.</p>
+        </div>
+      </div>
+    </div>
+    <p class="small">
+      Psychologists use a map just like this. Every feeling has two basic
+      ingredients: <b>how pleasant or unpleasant</b> it is (left ↔ right) and
+      <b>how energized or calm</b> your body is (bottom ↔ top). Remember these two.
+      They'll keep coming back.
+    </p>
+  </header>
+
+  <main>
+
+    <!-- ============ CHAPTER 1: WHICH COMES FIRST? ============ -->
+    <section class="chapter" id="ch1">
+      <p class="chapter-num">Chapter 1</p>
+      <h2>You meet a bear. What happens first?</h2>
+      <p>
+        You're hiking and a bear steps onto the path. Three things happen. Tap the
+        cards in the order <b>you think</b> they happen.
+      </p>
+      <div class="widget">
+        <div class="cards-pick" id="orderCards">
+          <button class="pick" data-step="see">🐻 You see the bear</button>
+          <button class="pick" data-step="body">💓 Your heart pounds</button>
+          <button class="pick" data-step="feel">😱 You feel afraid</button>
+        </div>
+        <ol id="orderOut" class="order-out"></ol>
+        <p id="orderComment" class="comment"></p>
+        <button class="btn ghost" id="orderReset">Start again</button>
+      </div>
+
+      <p>
+        Scientists have argued about this for over 130 years. Pick a theory and press play
+        to watch the order it predicts.
+      </p>
+      <div class="widget">
+        <div class="tabs" id="theoryTabs">
+          <button class="tab selected" data-t="jl">James–Lange (1880s)</button>
+          <button class="tab" data-t="cb">Cannon–Bard (1920s)</button>
+          <button class="tab" data-t="ss">Two-factor (1960s)</button>
+        </div>
+        <div class="flow" id="flow">
+          <div class="node" data-n="see">See bear</div>
+          <div class="arrow" data-a="1">→</div>
+          <div class="node" data-n="body">Heart pounds</div>
+          <div class="arrow" data-a="2">→</div>
+          <div class="node" data-n="label" hidden>Brain reads the situation: "bear!"</div>
+          <div class="arrow" data-a="3" hidden>→</div>
+          <div class="node" data-n="feel">Feel fear</div>
+        </div>
+        <button class="btn" id="playTheory">▶ Play</button>
+        <p id="theoryText" class="theory-text"></p>
+      </div>
+      <p>
+        The James–Lange idea sounds backwards, but it's surprisingly hard to kill.
+        Psychologist William James argued that if you take away the pounding heart,
+        the shaky legs and the fast breathing, there isn't much "fear" left.
+        The two-factor theory added a twist that you can test for yourself in the next chapter.
+      </p>
+    </section>
+
+    <!-- ============ CHAPTER 2: SAME HEARTBEAT, DIFFERENT FEELING ============ -->
+    <section class="chapter" id="ch2">
+      <p class="chapter-num">Chapter 2</p>
+      <h2>Same heartbeat, different feeling</h2>
+      <p>
+        Your body has a limited set of alarm signals: a faster heart, faster breathing,
+        sweaty palms. But you have <em>dozens</em> of emotions. So how does your brain
+        know which one you're feeling?
+      </p>
+      <p>
+        Set the heart rate, then drop the same body into different situations.
+      </p>
+
+      <div class="widget">
+        <div class="hr-row">
+          <svg id="heart" viewBox="0 0 100 90" class="heart" aria-hidden="true">
+            <path d="M50 85 C 20 62, 4 45, 4 27 C 4 12, 16 4, 28 4 C 38 4, 46 10, 50 18 C 54 10, 62 4, 72 4 C 84 4, 96 12, 96 27 C 96 45, 80 62, 50 85 Z"/>
+          </svg>
+          <div class="hr-controls">
+            <label for="bpm">Heart rate: <span id="bpmValue" class="num">120</span> beats per minute</label>
+            <input type="range" id="bpm" min="55" max="170" value="120" />
+          </div>
+        </div>
+        <p class="small">Now pick a situation:</p>
+        <div class="btn-row" id="contexts"></div>
+        <div class="context-result">
+          <canvas id="ctxMap" width="300" height="300" aria-label="Where this feeling lands on the mood map"></canvas>
+          <div>
+            <p class="small">Your brain's verdict:</p>
+            <p id="ctxLabel" class="big-label">pick a situation</p>
+            <p id="ctxWhy" class="comment"></p>
+          </div>
+        </div>
+      </div>
+      <p>
+        This is the <b>two-factor theory</b> by Stanley Schachter and Jerome Singer:
+        an emotion = <b>body arousal</b> + <b>the label your brain gives it</b>, based on the
+        situation. Notice the sprint. When your brain already knows <em>why</em> your heart is
+        pounding, there's no emotion at all.
+      </p>
+
+      <h3>The shaky bridge experiment</h3>
+      <p>
+        If the brain guesses where arousal comes from, could it guess <em>wrong</em>?
+        In 1974, psychologists Donald Dutton and Arthur Aron tested this in Canada.
+        Men crossed either a wobbly suspension bridge high above a river or a solid, low
+        bridge. On the other side, a woman asked them to fill in a short survey, then
+        gave them her phone number "in case they had questions."
+      </p>
+      <div class="widget predict" id="bridgeBox">
+        <svg viewBox="0 0 600 150" class="bridge-svg" aria-hidden="true">
+          <!-- shaky bridge on the left, solid bridge on the right -->
+          <path d="M20 40 Q 150 110 280 40" class="cable"/>
+          <path d="M20 55 Q 150 125 280 55" class="deck" id="shakyDeck"/>
+          <text x="150" y="20" text-anchor="middle" class="svg-label">wobbly, high above rocks</text>
+          <rect x="330" y="95" width="250" height="14" rx="3" class="solid-deck"/>
+          <rect x="350" y="109" width="12" height="30" class="solid-deck"/>
+          <rect x="545" y="109" width="12" height="30" class="solid-deck"/>
+          <text x="455" y="80" text-anchor="middle" class="svg-label">solid and low</text>
+          <path d="M0 145 Q 300 130 600 145" class="river"/>
+        </svg>
+        <p><b>Predict:</b> which group called her more?</p>
+        <div class="btn-row">
+          <button class="btn ghost" data-b="shaky">Men from the wobbly bridge</button>
+          <button class="btn ghost" data-b="solid">Men from the solid bridge</button>
+          <button class="btn ghost" data-b="same">About the same</button>
+        </div>
+        <p id="bridgeResult" class="comment"></p>
+      </div>
+
+      <h3>Can you feel your own heartbeat?</h3>
+      <p>
+        Sensing what's happening inside your body is called <b>interoception</b>. Many
+        scientists think it's a key part of how strongly you feel emotions. Here's the
+        classic test. Try it! You'll need about one minute.
+      </p>
+      <div class="widget" id="hbTask">
+        <ol class="steps">
+          <li><b>Sit still.</b> Don't touch your wrist or neck. Press start and silently count
+            every heartbeat you can <em>feel</em> until the timer ends.</li>
+          <li>Type your count, then find your pulse with two fingers and count it properly for the same time.</li>
+        </ol>
+        <div class="hb-panel">
+          <div id="hbTimer" class="timer">30</div>
+          <div class="hb-steps">
+            <button class="btn" id="hbStart1">Start: feel (30 s)</button>
+            <label>Beats I felt: <input type="number" id="hbFelt" min="0" max="200" /></label>
+            <button class="btn" id="hbStart2" disabled>Start: real pulse (30 s)</button>
+            <label>Real beats: <input type="number" id="hbReal" min="0" max="200" disabled /></label>
+            <button class="btn" id="hbScore" disabled>Show my score</button>
+          </div>
+        </div>
+        <p id="hbResult" class="comment"></p>
+      </div>
+      <p class="small note">
+        Fun fact: this test is a bit controversial. Some people do well just by <em>guessing</em>
+        how fast hearts usually beat instead of really feeling it. Scientists are developing
+        better versions.
+      </p>
+    </section>
+
+    <!-- ============ CHAPTER 3: THE ALARM ============ -->
+    <section class="chapter" id="ch3">
+      <p class="chapter-num">Chapter 3</p>
+      <h2>Your brain's smoke alarm</h2>
+      <p>
+        Sometimes your body reacts before you even know what you saw. You jump at a curvy
+        shape on the path, and only <em>then</em> realise it's a stick. Let's try it.
+      </p>
+      <p>
+        Something will flash on the path for a split second. Decide fast: <b>snake or stick?</b>
+        (Keyboard: <kbd>S</kbd> for snake, <kbd>T</kbd> for stick.)
+      </p>
+      <div class="widget">
+        <canvas id="pathCanvas" width="800" height="260" aria-label="A forest path where a snake or a stick appears"></canvas>
+        <div class="alarm-meter">
+          <span class="small">Body alarm</span>
+          <div class="meter"><div id="alarmBar" class="meter-fill alarm"></div></div>
+        </div>
+        <div class="btn-row center">
+          <button class="btn" id="startAlarm">Start (6 rounds)</button>
+          <button class="btn ghost" id="ansSnake" disabled>🐍 Snake! (S)</button>
+          <button class="btn ghost" id="ansStick" disabled>🪵 Stick (T)</button>
+        </div>
+        <p id="alarmComment" class="comment"></p>
+      </div>
+
+      <p>
+        Did you notice the alarm bar jumped <em>every</em> time, even for sticks?
+        That's the idea behind neuroscientist Joseph LeDoux's <b>two roads to fear</b>:
+      </p>
+      <div class="widget">
+        <svg viewBox="0 0 640 260" class="roads" aria-label="Diagram of the fast low road and slow high road to the amygdala">
+          <rect x="20" y="105" width="110" height="50" rx="10" class="box eye"/>
+          <text x="75" y="135" text-anchor="middle" class="box-text">Eyes</text>
+          <rect x="180" y="105" width="120" height="50" rx="10" class="box"/>
+          <text x="240" y="135" text-anchor="middle" class="box-text">Thalamus</text>
+          <rect x="340" y="20" width="150" height="50" rx="10" class="box cortex"/>
+          <text x="415" y="50" text-anchor="middle" class="box-text">Cortex (thinking)</text>
+          <rect x="480" y="160" width="140" height="50" rx="10" class="box amyg"/>
+          <text x="550" y="190" text-anchor="middle" class="box-text">Amygdala (alarm)</text>
+          <path id="roadIn" d="M130 130 L180 130" class="road"/>
+          <path id="roadLow" d="M300 140 C 380 170, 420 185, 480 185" class="road low"/>
+          <path id="roadHigh1" d="M280 105 C 300 60, 320 45, 340 45" class="road high"/>
+          <path id="roadHigh2" d="M490 55 C 560 70, 570 120, 555 160" class="road high"/>
+          <text x="300" y="235" class="road-label low-t">low road: fast but blurry</text>
+          <text x="330" y="100" class="road-label high-t">high road: slow but detailed</text>
+          <circle id="pulseLow" r="8" class="pulse low-p" cx="-20" cy="-20"/>
+          <circle id="pulseHigh" r="8" class="pulse high-p" cx="-20" cy="-20"/>
+        </svg>
+        <div class="btn-row center"><button class="btn" id="playRoads">▶ Send a signal down both roads</button></div>
+        <p id="roadsComment" class="comment center"></p>
+      </div>
+      <p>
+        The <b>low road</b> is a shortcut that carries a rough sketch ("long, curvy thing!")
+        straight to the <b>amygdala</b>, which triggers your body's alarm. The <b>high road</b>
+        goes through the cortex, which takes longer but works out what the thing really is.
+        If it's just a stick, the cortex calls off the alarm. LeDoux's point: when it comes
+        to survival, a false alarm over a stick is much cheaper than ignoring a real snake.
+      </p>
+      <p class="small note">
+        Most of this was worked out in rats. Scientists still debate how much the "low road"
+        matters in human brains, but the basic idea, that your body can react before you
+        consciously understand, is widely accepted.
+      </p>
+    </section>
+
+    <!-- ============ CHAPTER 4: BODY MAPS ============ -->
+    <section class="chapter" id="ch4">
+      <p class="chapter-num">Chapter 4</p>
+      <h2>Where do you feel it?</h2>
+      <p>
+        We say "butterflies in my stomach," "heartbroken," "hot-headed." Are emotions
+        really felt in particular places? Pick an emotion, imagine feeling it strongly, and
+        <b>paint</b> where you feel it in your body.
+      </p>
+      <div class="widget">
+        <div class="tabs" id="emoTabs"></div>
+        <div class="paint-tools btn-row">
+          <button class="btn selected" id="brushHot">Paint: stronger 🔥</button>
+          <button class="btn ghost" id="brushCold">Paint: weaker ❄️</button>
+          <button class="btn ghost" id="brushClear">Clear</button>
+          <button class="btn" id="compareBtn">Compare with 700 people →</button>
+        </div>
+        <div class="bodies">
+          <figure>
+            <canvas id="myBody" width="260" height="480" aria-label="Body outline for painting"></canvas>
+            <figcaption>You</figcaption>
+          </figure>
+          <figure id="studyFig" class="dim">
+            <canvas id="studyBody" width="260" height="480" aria-label="Simplified study result"></canvas>
+            <figcaption>The study (simplified sketch)</figcaption>
+          </figure>
+        </div>
+        <p id="bodyComment" class="comment"></p>
+      </div>
+      <p>
+        In 2014, a team led by Lauri Nummenmaa in Finland asked <b>701 people</b> to do exactly
+        this. Each emotion had its own map, and the maps were very similar for people from
+        Finland, Sweden and Taiwan. That suggests these body patterns aren't just a habit of
+        one culture.
+      </p>
+    </section>
+
+    <!-- ============ CHAPTER 5: FACES ============ -->
+    <section class="chapter" id="ch5">
+      <p class="chapter-num">Chapter 5</p>
+      <h2>Can you read a feeling from a face?</h2>
+      <p>
+        We usually judge other people's emotions by their faces. Build a face and see what
+        emotion it seems to show.
+      </p>
+      <div class="widget face-builder">
+        <svg id="buildFace" viewBox="0 0 200 200" aria-label="A face you can change">
+          <circle cx="100" cy="100" r="88" class="face-skin"/>
+          <path id="bfBrowL" class="face-line thick"/>
+          <path id="bfBrowR" class="face-line thick"/>
+          <ellipse id="bfEyeL" cx="70" cy="88" rx="9" class="face-ink"/>
+          <ellipse id="bfEyeR" cx="130" cy="88" rx="9" class="face-ink"/>
+          <path id="bfMouth" class="face-line thick mouth"/>
+        </svg>
+        <div class="controls">
+          <label>Eyebrows: <span class="small">frowning ↔ raised</span><input type="range" id="fBrow" min="-1" max="1" step="0.05" value="0"/></label>
+          <label>Eyes: <span class="small">narrow ↔ wide</span><input type="range" id="fEyes" min="-1" max="1" step="0.05" value="0"/></label>
+          <label>Mouth corners: <span class="small">down ↔ up</span><input type="range" id="fMouth" min="-1" max="1" step="0.05" value="0"/></label>
+          <label>Mouth open: <span class="small">closed ↔ open</span><input type="range" id="fOpen" min="0" max="1" step="0.05" value="0"/></label>
+          <p>Looks like: <span id="faceGuess" class="big-label small-big">neutral</span></p>
+        </div>
+      </div>
+
+      <p>
+        Easy, right? Now a harder test. Here's one face. What emotion is it showing?
+      </p>
+      <div class="widget" id="contextTest">
+        <svg id="ctxScene" viewBox="0 0 300 300" class="ctx-scene" aria-label="A person with a scrunched-up face"></svg>
+        <p id="ctxPrompt"><b>Round 1:</b> just the face. What is this person feeling?</p>
+        <div class="btn-row" id="ctxChoices">
+          <button class="btn ghost" data-c="disgust">Disgusted</button>
+          <button class="btn ghost" data-c="anger">Angry</button>
+          <button class="btn ghost" data-c="fear">Afraid</button>
+          <button class="btn ghost" data-c="sad">Sad</button>
+        </div>
+        <p id="ctxFeedback" class="comment"></p>
+        <button class="btn" id="ctxNext" hidden>Next round →</button>
+      </div>
+      <p>
+        That's what psychologist Hillel Aviezer and colleagues found in 2008. They put the
+        <em>same</em> disgusted face onto different bodies, and people's answers changed with the
+        body. A disgust face on an angry body was often seen as <b>anger</b>. Faces matter, but
+        your brain reads them together with everything around them.
+      </p>
+    </section>
+
+    <!-- ============ CHAPTER 6: WORDS ============ -->
+    <section class="chapter" id="ch6">
+      <p class="chapter-num">Chapter 6</p>
+      <h2>The words you know shape what you feel</h2>
+      <p>
+        Here's the last ingredient, and the most surprising one. Imagine you've had a rough
+        day and you just feel… <b>bad</b>. Tap to zoom in on the feeling.
+      </p>
+      <div class="widget" id="zoomWords">
+        <div id="wordTrail" class="trail"></div>
+        <div id="wordChoices" class="word-choices"></div>
+        <p id="wordMeaning" class="comment"></p>
+        <button class="btn ghost" id="wordReset">Start again</button>
+      </div>
+      <p>
+        "Bad" doesn't tell you what to do. But <b>"frustrated"</b> points to a blocked goal,
+        and <b>"lonely"</b> points to needing people. Psychologist Lisa Feldman Barrett calls this
+        skill <b>emotional granularity</b>: being able to tell your feelings apart in fine detail.
+        Research links higher granularity to better coping with stress.
+      </p>
+      <p>
+        Naming a feeling also changes the brain. In a 2007 brain-scanning study at UCLA,
+        Matthew Lieberman's team found that when people <b>put a word to the emotion</b> in an
+        upsetting picture (like "angry"), activity in the amygdala alarm went <em>down</em>.
+      </p>
+    </section>
+
+    <!-- ============ ANSWER ============ -->
+    <section class="chapter answer" id="answer">
+      <p class="chapter-num">The answer</p>
+      <h2>So, how <em>do</em> we experience emotion?</h2>
+      <p>An emotion isn't one thing that switches on. It's put together from these ingredients:</p>
+      <div class="cards">
+        <div class="card"><h4>💓 Your body</h4><p>Heart, breathing, gut and muscles change. You feel these changes, and you feel them in different places for different emotions.</p></div>
+        <div class="card"><h4>🚨 Fast alarms</h4><p>Parts of the brain like the amygdala can set off your body before you've had time to think.</p></div>
+        <div class="card"><h4>🧭 The situation</h4><p>The same racing heart becomes thrill, fear or anger depending on where you are and what's happening.</p></div>
+        <div class="card"><h4>🗣️ Words & culture</h4><p>The emotion words you know help your brain sort and manage what you feel.</p></div>
+      </div>
+      <p>
+        Scientists still disagree about the deepest question. Some, like Paul Ekman, argued
+        that a few <b>basic emotions</b> (fear, anger, joy, sadness, disgust, surprise) are built
+        into all humans. Others, like Lisa Feldman Barrett, argue that the brain <b>constructs</b>
+        each emotion on the spot. In her view, it predicts what your body's signals mean, using
+        past experience and the emotion ideas from your culture. Both sides agree on this much:
+        your feelings come from a conversation between body and brain.
+      </p>
+      <p class="back-top"><a href="#heroMap">Go back to the top and place your dot again. Is it in the same spot? ↑</a></p>
+    </section>
+
+    <section class="sources" id="sources">
+      <h3>Sources</h3>
+      <ol>
+        <li>Russell, J. A. (1980). A circumplex model of affect. See also Barrett &amp; Bliss-Moreau, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2884406/">Affect as a psychological primitive</a>.</li>
+        <li><a href="https://pressbooks.online.ucf.edu/lumenpsychology/chapter/emotion/">Theories of emotion</a>: James–Lange, Cannon–Bard, Schachter–Singer (Lumen / OpenStax Psychology).</li>
+        <li>Dutton, D. G. &amp; Aron, A. P. (1974). Some evidence for heightened sexual attraction under conditions of high anxiety. <i>Journal of Personality and Social Psychology</i> 30(4). Overview: <a href="https://en.wikipedia.org/wiki/Misattribution_of_arousal">Misattribution of arousal</a>.</li>
+        <li>Schandry, R. (1981). Heartbeat perception and emotional experience. On the debate: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5062103/">Brener &amp; Ring (2016)</a>.</li>
+        <li>LeDoux, J. Low road and high road to the amygdala. <a href="https://www.open.edu/openlearn/health-sports-psychology/health/emotions-and-emotional-disorders/content-section-2.4">OpenLearn summary</a>.</li>
+        <li>Nummenmaa, L. et al. (2014). <a href="https://pubmed.ncbi.nlm.nih.gov/24379370/">Bodily maps of emotions.</a> <i>PNAS</i> 111(2), 646–651.</li>
+        <li>Aviezer, H. et al. (2008). <a href="https://labconscious.huji.ac.il/node/3176135">Angry, disgusted, or afraid? Studies on the malleability of emotion perception.</a> <i>Psychological Science</i>.</li>
+        <li>Lieberman, M. D. et al. (2007). <a href="https://pubmed.ncbi.nlm.nih.gov/17576282/">Putting feelings into words: affect labeling disrupts amygdala activity.</a> <i>Psychological Science</i>.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Emotional_granularity">Emotional granularity</a> and the <a href="https://en.wikipedia.org/wiki/Theory_of_constructed_emotion">theory of constructed emotion</a> (Lisa Feldman Barrett).</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    Made by Rajveer Sanghvi for the
+    <a href="https://explorables.hackclub.com/">Hack Club Explorables Challenge</a>.
+    Every drawing on this page is made with code, live in your browser.
+  </footer>
+
+  <!-- moodmap.js first: other chapters reuse its drawing function -->
+  <script src="js/moodmap.js"></script>
+  <script src="js/theories.js"></script>
+  <script src="js/heartbeat.js"></script>
+  <script src="js/alarm.js"></script>
+  <script src="js/bodymap.js"></script>
+  <script src="js/faces.js"></script>
+  <script src="js/words.js"></script>
+</body>
+</html>
